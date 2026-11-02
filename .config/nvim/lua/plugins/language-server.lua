@@ -42,4 +42,10 @@ return {
 				}
 			}
 		end },
+	-- Add mouse on-hover support for LSP.
+	{ "soulis-1256/eagle.nvim",
+		init = function()
+			vim.o.mousemoveevent = true
+		end,
+		opts = {} },
 }
