@@ -1,7 +1,8 @@
-local lspsetup = function(server)
-	local caps = require("cmp_nvim_lsp").default_capabilities()
+local lspsetup = function(server, opts)
+	opts = opts or {}
 	-- Advertise auto-completion capabilities to LSP server.
-	vim.lsp.config(server, { capabilities = caps })
+	opts.capabilities = require("cmp_nvim_lsp").default_capabilities()
+	vim.lsp.config(server, opts)
 	-- Enable LSP server.
 	vim.lsp.enable(server)
 end
@@ -13,8 +14,9 @@ return {
 			-- Enable common LSP servers. It is safe to enable servers which
 			-- might not be available on the host. In such case LSP will not
 			-- be enabled, that's all.
-			lspsetup('clangd')
-			lspsetup('ruff')
+			lspsetup("biome", { workspace_required = false })
+			lspsetup("clangd")
+			lspsetup("ruff")
 
 			-- Show LSP diagnostics in the quickfix window.
 			vim.api.nvim_create_autocmd("DiagnosticChanged", {
